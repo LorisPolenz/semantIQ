@@ -6,7 +6,6 @@ from random import randint
 from flask import Flask, request, Response, make_response, send_file, jsonify, send_from_directory
 
 from semantiq.evaluate import evaluate
-from semantiq.metrics import log_get_puzzle
 
 FRONTEND_STATIC_FOLDER = os.path.join(os.path.dirname(__file__), '../../frontend/build')
 app = Flask(__name__, static_folder=FRONTEND_STATIC_FOLDER)
@@ -58,10 +57,6 @@ START_DATE = datetime.date(2023, 9, 16)
 def get_puzzle_route():
     days_since_start = (datetime.date.today() - START_DATE).days
     id = days_since_start % 1000
-    try:
-        log_get_puzzle()
-    except Exception as e:
-        print(f"Error logging get_puzzle: {e}")
     # load file
     return send_file(f'../puzzles/{id}.json')
 

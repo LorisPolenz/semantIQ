@@ -18,16 +18,11 @@ class EvaluateTests(unittest.TestCase):
     def setUp(self):
         self.model = mock.Mock()
         self.validate = mock.Mock(return_value=True)
-        self.log = mock.Mock()
         modules = {}
         for name, attributes in {
             "semantiq": {},
             "flask": {"jsonify": lambda payload: payload},
             "semantiq.validate": {"validate_user_input": self.validate},
-            "semantiq.metrics": {
-                "log_evaluate": self.log,
-                "log_get_puzzle": mock.Mock(),
-            },
             "semantiq.chatgpt": {"chatgpt": self.model},
         }.items():
             module = types.ModuleType(name)
@@ -110,7 +105,6 @@ class EvaluateTests(unittest.TestCase):
             {"score": 2, "topWords": ["warm", "heat", "cold"]},
         )
         self.validate.assert_called_once_with("summer")
-        self.log.assert_called_once_with("summer", 2, True)
         self.assertEqual(self.model.call_count, 2)
 
 
