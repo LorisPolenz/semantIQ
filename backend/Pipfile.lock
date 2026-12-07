@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "35252c34d60c375d1feff63fe6d6c765366e1c11a4ca1b973a3ec09c9d272409"
+            "sha256": "8cc214d89f03e6c12243472f7da4885418e99c71e1b5367957a908d01e725d9b"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -238,22 +238,6 @@
             ],
             "markers": "python_version >= '3.7'",
             "version": "==8.1.7"
-        },
-        "elastic-transport": {
-            "hashes": [
-                "sha256:19db271ab79c9f70f8c43f8f5b5111408781a6176b54ab2e54d713b6d9ceb815",
-                "sha256:b9ad708ceb7fcdbc6b30a96f886609a109f042c0b9d9f2e44403b3133ba7ff10"
-            ],
-            "markers": "python_version >= '3.6'",
-            "version": "==8.4.0"
-        },
-        "elasticsearch": {
-            "hashes": [
-                "sha256:0795cbf0f61482070741c09ba02ac8fdf18f5984912fbd08b248fadd8a8c9952",
-                "sha256:d3367fc013e04fc7aad349a6de9fad1ee04fb6d627b0e7896aa505c12fde5e04"
-            ],
-            "index": "pypi",
-            "version": "==8.9.0"
         },
         "flask": {
             "hashes": [
@@ -561,14 +545,6 @@
             ],
             "markers": "python_version >= '3.7'",
             "version": "==23.1"
-        },
-        "pytz": {
-            "hashes": [
-                "sha256:7b4fddbeb94a1eba4b557da24f19fdf9db575192544270a9101d8509f9f43d7b",
-                "sha256:ce42d816b81b68506614c11e8937d3aa9e41007ceb50bfdcb0749b921bf646c7"
-            ],
-            "index": "pypi",
-            "version": "==2023.3.post1"
         },
         "requests": {
             "hashes": [
