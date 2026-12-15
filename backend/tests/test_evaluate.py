@@ -79,7 +79,7 @@ class EvaluateTests(unittest.TestCase):
                 self.assertEqual(self.model.call_count, 2)
                 self.assertEqual(
                     [call.kwargs for call in self.model.call_args_list],
-                    [{"temperature": 0.0, "seed": 0}, {"temperature": 0.1, "seed": 1}],
+                    [{"seed": 0}, {"seed": 1}],
                 )
 
     def test_invalid_rankings_exhaust_original_retry_policy(self):
@@ -92,7 +92,7 @@ class EvaluateTests(unittest.TestCase):
         prompt = self.model.call_args_list[0].args[0]
         for attempt, call in enumerate(self.model.call_args_list):
             self.assertEqual(call.args, (prompt,))
-            self.assertEqual(call.kwargs, {"temperature": 0.1 * attempt, "seed": attempt})
+            self.assertEqual(call.kwargs, {"seed": attempt})
 
     def test_scores_only_the_first_three_valid_ranked_words(self):
         self.model.side_effect = [
