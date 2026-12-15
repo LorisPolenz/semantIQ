@@ -13,7 +13,8 @@ def chatgpt(system_prompt: str, seed=0, **kwargs):
         {'role': 'system', 'content': system_prompt}
     ]
     res = openai.ChatCompletion.create(
-        model='gpt-4',
+        model='gpt-6-luna',
+        reasoning_effort='none',
         messages=messages,
         **kwargs
     )
